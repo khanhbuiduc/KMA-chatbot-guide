@@ -1,0 +1,584 @@
+\subsection{Huấn luyện mô hình (Training Model)}
+
+Sau khi đã cập nhật các quy tắc (Rules), câu hỏi (Intents) hoặc kịch bản (Stories), bạn cần huấn luyện để mô hình AI cập nhật kiến thức mới nhất.
+
+\subsubsection{Giao diện quản lý mô hình}
+
+Ở màn hình quản lý mô hình, hệ thống cung cấp bảng danh sách các phiên bản đã được huấn luyện thành công:
+\begin{itemize}
+    \item \textbf{Tên Model:} Tên phiên bản mô hình được tạo ra.
+    \item \textbf{Thông số kỹ thuật:} Hiển thị số lượng Rules, Stories và Intents đã được sử dụng để huấn luyện phiên bản đó.
+    \item \textbf{Thao tác:} Cho phép xem chi tiết cấu hình mô hình hoặc thực hiện triển khai (deploy) phiên bản mong muốn.
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{System_Documentation/04_Huong_Dan_Manager/img/chuyen_gia/huan_luyen/training.png}
+    \caption{Giao diện huấn luyện}
+    \label{fig:training}
+\end{figure}
+\subsubsection{Quy trình huấn luyện mô hình mới}
+
+Để bắt đầu huấn luyện, bạn hãy làm theo các bước sau:
+
+\begin{enumerate}
+    \item Nhấn nút \textbf{Huấn luyện mô hình} (màu xanh lá) ở góc trên bên phải màn hình.
+    \item Trong hộp thoại cấu hình hiện lên, thiết lập các thông số sau:
+    \begin{itemize}
+        \item \textbf{Chọn Chatbot:} Lựa chọn chatbot mục tiêu cần huấn luyện (ví dụ: \textit{Chatbot tuyen sinh}).
+        \item \textbf{Chọn Rules:} Tích chọn các quy tắc (Rules) cụ thể mà bạn muốn đưa vào lần huấn luyện này. Có thể nhấn \textit{Chọn tất cả} để bao gồm toàn bộ dữ liệu.
+        \item \textbf{Chọn Stories:} Tương tự, tích chọn các kịch bản hội thoại để định hướng luồng xử lý của chatbot.
+    \end{itemize}
+    \item Kiểm tra lại số lượng dữ liệu đã chọn (hiển thị tại các vòng tròn xanh và tím cạnh tiêu đề mục).
+    \item Nhấn nút \textbf{Bắt đầu huấn luyện} (màu xanh lá) để hệ thống tiến hành xử lý.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{System_Documentation/04_Huong_Dan_Manager/img/chuyen_gia/huan_luyen/config_training.png}
+    \caption{Giao diện cấu hình và lựa chọn dữ liệu huấn luyện}
+    \label{fig:config_training}
+\end{figure}
+
+\subsubsection{Lưu ý khi huấn luyện}
+
+\begin{itemize}
+    \item \textbf{Thời gian xử lý:} Quá trình huấn luyện có thể mất từ vài phút đến vài chục phút tùy thuộc vào khối lượng dữ liệu Rules và Stories bạn đã chọn.
+    \item \textbf{Tính toàn vẹn:} Nên đảm bảo các quy tắc được chọn không bị xung đột về mặt logic để mô hình đạt độ chính xác cao nhất.
+    \item \textbf{Triển khai:} Sau khi huấn luyện xong, mô hình mới sẽ xuất hiện trong danh sách. Bạn cần chọn đúng phiên bản này để áp dụng cho chatbot đang hoạt động.
+\end{itemize}
+
+\subsection{Quản lý Intent (Ý định)}
+
+Quản lý Intent là thành phần cốt lõi trong việc huấn luyện chatbot nhận diện mục đích của người dùng. Hệ thống hỗ trợ hai phương thức tiếp cận: giao diện đơn giản (Thường) và định nghĩa cấu trúc (Chuyên gia).
+
+\subsubsection{Thêm mới Intent (Create)}
+
+Bạn hãy nhấn nút \textbf{+ Thêm Intent} và lựa chọn một trong hai chế độ:
+
+\begin{enumerate}
+    \item \textbf{Chế độ Thường (Mặc định):}
+    \begin{itemize}
+        \item Nhập \textbf{Tên Intent} (viết thường, dùng dấu gạch dưới, ví dụ: \texttt{hoi\_thoi\_tiet}).
+        \item Nhập \textbf{Mô tả} và gán \textbf{Nhãn} để phân loại.
+        \item Tại mục \textbf{Ví dụ}, nhấn \textbf{+ Add Example} để nhập các mẫu câu mà bạn có thể nói.
+    \end{itemize}
+    \item \textbf{Chế độ Chuyên gia:}
+    \begin{itemize}
+        \item Dành cho người dùng am hiểu về cấu trúc Rasa. Thay vì nhập từng ô ví dụ, bạn sẽ viết trực tiếp dưới dạng cấu trúc \textbf{YAML} trong ô \textbf{Định nghĩa YAML}.
+        \item Có thể nhấn nút \textbf{Tạo Mẫu} để hệ thống sinh ra khung cấu trúc chuẩn.
+    \end{itemize}
+    \item Nhấn \textbf{Thêm Intent} để lưu lại.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{System_Documentation/04_Huong_Dan_Manager/img/chuyen_gia/intent/create_normal.png}
+        \caption{Chế độ Thường}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{System_Documentation/04_Huong_Dan_Manager/img/chuyen_gia/intent/create_expert.png}
+        \caption{Chế độ Chuyên gia}
+    \end{subfigure}
+    \caption{Giao diện thêm mới Intent}
+\end{figure}
+
+\subsubsection{Xem danh sách và Chi tiết Intent (Read)}
+
+\begin{itemize}
+    \item \textbf{Xem danh sách:} Ở màn hình quản lý, danh sách hiển thị rõ \textit{Tên Intent, Nhãn, Trạng thái huấn luyện} và \textit{Thời gian tạo}. Bạn có thể dùng thanh \textbf{Tìm kiếm} hoặc bộ lọc \textbf{Lọc} để tìm Intent nhanh chóng.
+    \item \textbf{Xem chi tiết:} Nhấn biểu tượng \textbf{Xem} (con mắt xanh dương) tại cột Thao tác. Hệ thống hiển thị hộp thoại \textbf{Intent Details} gồm: Các thực thể (\textit{Entities}) đi kèm, \textit{Vai trò}, và khối mã \textit{Definition (YAML)} chứa toàn bộ ví dụ huấn luyện.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{System_Documentation/04_Huong_Dan_Manager/img/chuyen_gia/intent/intent_details.png}
+    \caption{Giao diện chi tiết Intent dưới dạng cấu trúc YAML}
+\end{figure}
+
+\subsubsection{Chỉnh sửa Intent (Update)}
+
+\begin{enumerate}
+    \item Nhấn biểu tượng \textbf{Sửa} (hình bút chì xanh dương) tại Intent cần thay đổi.
+    \item Tại giao diện \textbf{Edit Intent}, bạn có thể:
+    \begin{itemize}
+        \item Bổ sung thêm thực thể bằng nút \textbf{Add Entity}.
+        \item Thêm/Xóa các mẫu câu ví dụ bằng cách nhấn dấu \textbf{x} hoặc nút \textbf{Add Example}.
+    \end{itemize}
+    \item Nhấn \textbf{Update Intent} để cập nhật các thay đổi.
+\end{enumerate}
+
+\subsubsection{Xóa Intent (Delete)}
+
+\begin{enumerate}
+    \item Nhấn biểu tượng \textbf{Xóa} (thùng rác cam) tại cột Thao tác.
+    \item Hệ thống hiển thị hộp thoại xác nhận \textbf{Chuyển vào thùng rác}.
+    \item Nhấn nút \textbf{Chuyển vào thùng rác} (màu cam) để xác nhận. Intent này có thể được khôi phục sau đó nếu cần thiết.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{System_Documentation/04_Huong_Dan_Manager/img/chuyen_gia/intent/delete_confirm.png}
+    \caption{Hộp thoại xác nhận xóa Intent}
+\end{figure}
+
+\subsection{Quản lý Thực thể (Entity)}
+
+Thực thể (Entity) là các thông tin quan trọng được trích xuất từ câu nói của người dùng (ví dụ: tên người, địa điểm, mã số sinh viên). Việc quản lý thực thể giúp chatbot hiểu sâu và xử lý dữ liệu chính xác hơn.
+
+\subsubsection{Thêm mới Thực thể (Create)}
+
+Để thiết lập thực thể mới, bạn hãy làm theo các bước sau:
+
+\begin{enumerate}
+    \item Tại màn hình danh sách thực thể, nhấn nút \textbf{+ Thêm Entity}.
+    \item Trong hộp thoại \textbf{Create New Entity}, hoàn thiện các thông tin cơ bản:
+    \begin{itemize}
+        \item \textbf{Tên Entity:} Nhập tên thực thể bằng chữ thường và dấu gạch dưới (ví dụ: \texttt{ma\_sinh\_vien}, \texttt{email}).
+        \item \textbf{Mô tả:} Ghi chú mục đích sử dụng của thực thể này.
+    \end{itemize}
+    \item \textbf{Cấu hình thực thể (Entity Configuration):}
+    \begin{itemize}
+        \item \textbf{Entity Type:} Chọn loại thực thể phù hợp (ví dụ: \texttt{regex} để định nghĩa theo biểu thức chính quy, hoặc các loại danh sách khác).
+        \item \textbf{Ví dụ:} Nhấn \textbf{+ Add Example} để cung cấp các mẫu giá trị mà thực thể này có thể nhận.
+    \end{itemize}
+    \item \textbf{Xem trước (Preview):} Hệ thống tự động sinh mã \textbf{nlu} ở phía dưới để người dùng kiểm tra cấu trúc YAML trước khi lưu.
+    \item Nhấn \textbf{Thêm Entity} để hoàn tất.
+\end{enumerate} 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{System_Documentation/04_Huong_Dan_Manager/img/chuyen_gia/entity/create_entity.png}
+    \caption{Giao diện cấu hình và tạo mới thực thể}
+    \label{fig:create_entity}
+\end{figure}
+
+\subsubsection{Quản lý danh sách thực thể (Read)}
+
+Bảng danh sách giúp bạn dễ dàng theo dõi tổng thể các thực thể hiện có:
+\begin{itemize}
+    \item \textbf{Tìm kiếm và Lọc:} Sử dụng ô \textbf{Tìm kiếm thực thể} hoặc bộ lọc \textbf{Lọc} để tìm nhanh các Entity theo tên hoặc loại cấu hình.
+    \item \textbf{Thông tin hiển thị:} Bảng danh sách cung cấp các cột thông tin về \textit{Tên Entity, Mô tả, Định nghĩa} (loại cấu hình), và \textit{Thời gian tạo}.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{System_Documentation/04_Huong_Dan_Manager/img/chuyen_gia/entity/entity_list.png}
+    \caption{Giao diện quản lý danh sách thực thể}
+    \label{fig:entity_list}
+\end{figure}
+
+\subsubsection{Sửa và Xóa thực thể (Update \& Delete)}
+
+\begin{itemize}
+    \item \textbf{Chỉnh sửa:} Nhấn biểu tượng \textbf{Sửa} tại cột Thao tác để thay đổi các ví dụ hoặc biểu thức Regex của thực thể. Sau khi thay đổi, nhấn \textbf{Update Entity} để lưu.
+    \item \textbf{Xóa:} Nhấn biểu tượng \textbf{Xóa} (thùng rác) nếu thực thể không còn được sử dụng trong các Intent hay Stories. Lưu ý kiểm tra kỹ các ràng buộc trước khi xóa để tránh lỗi logic trong mô hình.
+\end{itemize}
+
+\subsection{Quản lý Thao tác (Action)}
+
+Thao tác (Action) là các phản hồi phức tạp của chatbot, có thể bao gồm việc gọi API bên ngoài, truy vấn cơ sở dữ liệu hoặc thực hiện các tính toán logic thông qua mã nguồn Python (Rasa SDK).
+
+\subsubsection{Thêm mới Thao tác (Create)}
+
+Để thiết lập Action tùy chỉnh, bạn hãy làm theo các bước sau:
+
+\begin{enumerate}
+    \item Ở màn hình quản lý Action, nhấn nút \textbf{+ Create Action} ở góc trên bên phải.
+    \item Trong giao diện \textbf{Create New Action}, hoàn thiện các thông tin tại mục \textbf{Basic Information}:
+    \begin{itemize}
+        \item \textbf{Action Name:} Nhập tên thao tác (ví dụ: \texttt{action\_get\_weather}). Tên này phải trùng khớp với tên khai báo trong mã nguồn Python.
+        \item \textbf{Description:} Mô tả ngắn gọn chức năng của thao tác này để dễ dàng quản lý.
+    \end{itemize}
+    \item \textbf{Cấu hình Python Code:}
+    \begin{itemize}
+        \item Trình soạn thảo mã nguồn tích hợp cho phép người dùng viết trực tiếp các hàm logic của Rasa Action.
+        \item \textbf{Generate Template:} Nhấn nút này để hệ thống tự động sinh cấu trúc mã chuẩn (gồm các thư viện cần thiết và khung class Action).
+        \item Người dùng cần tập trung vào hàm \texttt{name()} để trả về tên action và hàm \texttt{run()} để thực thi logic.
+    \end{itemize}
+    \item Nhấn \textbf{Create Action} (màu tím) để lưu lại vào hệ thống.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{System_Documentation/04_Huong_Dan_Manager/img/chuyen_gia/action/create_action.png}
+    \caption{Giao diện soạn thảo mã nguồn cho Action mới}
+    \label{fig:create_action}
+\end{figure}
+
+\subsubsection{Quản lý danh sách Action (Read)}
+
+Bảng danh sách giúp bạn kiểm soát và tìm kiếm các thao tác đã định nghĩa:
+\begin{itemize}
+    \item \textbf{Tìm kiếm:} Sử dụng ô \textbf{Search actions} để lọc nhanh theo tên thao tác.
+    \item \textbf{Thông tin hiển thị:} Bảng danh sách bao gồm các cột \textit{Action Name, Description, Action Code} (xem trước mã), \textit{Created At}, và cột \textit{Actions} (thao tác quản trị).
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{System_Documentation/04_Huong_Dan_Manager/img/chuyen_gia/action/action_list.png}
+    \caption{Giao diện quản lý danh sách các Action}
+    \label{fig:action_list}
+\end{figure}
+
+\subsubsection{Sửa và Xóa Action (Update \& Delete)}
+
+\begin{itemize}
+    \item \textbf{Chỉnh sửa:} Nhấn biểu tượng \textbf{Sửa} tại dòng tương ứng để cập nhật lại logic trong mã Python hoặc thay đổi mô tả. Sau khi sửa, nhấn \textbf{Update Action}.
+    \item \textbf{Xóa:} Nhấn biểu tượng \textbf{Xóa} để loại bỏ action khỏi hệ thống. 
+    \item \textbf{Lưu ý:} Cần đảm bảo Action này không còn được gọi trong bất kỳ \textit{Stories} hay \textit{Rules} nào trước khi thực hiện xóa để tránh gây lỗi vận hành cho chatbot.
+\end{itemize}
+
+\subsection{Quản lý Phản hồi (Response)}
+
+Phản hồi (Response) là nội dung văn bản hoặc hành động mà chatbot sẽ gửi lại cho người dùng. Trong hệ thống Rasa, các phản hồi này thường bắt đầu bằng tiền tố \texttt{utter\_}.
+
+\subsubsection{Thêm mới Phản hồi (Create)}
+
+Bạn có thể tạo phản hồi mới thông qua nút \textbf{+ Create Response}. Giao diện cung cấp hai chế độ nhập liệu:
+
+\begin{enumerate}
+    \item \textbf{Thông tin cơ bản:}
+    \begin{itemize}
+        \item \textbf{Response Name:} Nhập tên phản hồi (ví dụ: \texttt{utter\_chao\_hoi}). Hệ thống sẽ tự động chuẩn hóa về định dạng \texttt{utter\_name}.
+        \item \textbf{Applicable Chatbots:} Tích chọn các chatbot sẽ sử dụng phản hồi này.
+    \end{itemize}
+    \item \textbf{Chế độ nhập nội dung:}
+    \begin{itemize}
+        \item \textbf{Normal Mode (Mặc định):} Nhập trực tiếp nội dung văn bản vào ô \textbf{Response Text}. Đây là cách đơn giản nhất dành cho các câu trả lời thuần văn bản.
+        \item \textbf{Expert Mode (Chuyên gia):} Cho phép định nghĩa phản hồi dưới cấu trúc \textbf{YAML}. Chế độ này hữu ích khi cần cấu hình các phản hồi phức tạp hơn (ví dụ: kèm hình ảnh, nút bấm hoặc định dạng Markdown). Bạn có thể nhấn \textbf{Generate Template} để lấy khung mẫu.
+    \end{itemize}
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{System_Documentation/04_Huong_Dan_Manager/img/chuyen_gia/response/create.png}
+    \caption{Giao diện tạo mới phản hồi với lựa chọn Chatbot mục tiêu}
+    \label{fig:create_response}
+\end{figure}
+
+\subsubsection{Xem danh sách và Chi tiết phản hồi (Read)}
+
+\begin{itemize}
+    \item \textbf{Tìm kiếm và Lọc:} Bạn có thể tìm kiếm theo tên phản hồi hoặc lọc theo \textit{Label, Training Status}.
+    \item \textbf{Xem chi tiết:} Nhấn biểu tượng \textbf{Xem} (con mắt) hoặc nút \textbf{View YAML} tại danh sách. Hộp thoại \textbf{Response Details} sẽ hiển thị:
+    \begin{itemize}
+        \item Tên phản hồi, Nhãn và Trạng thái (\textit{Active}).
+        \item \textbf{Response ID:} Mã định danh duy nhất trong cơ sở dữ liệu.
+        \item \textbf{YAML Definition:} Nội dung chi tiết của câu trả lời được trình bày dưới dạng mã nguồn.
+    \end{itemize}
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{System_Documentation/04_Huong_Dan_Manager/img/chuyen_gia/response/detail.png}
+    \caption{Hộp thoại hiển thị chi tiết định nghĩa YAML của phản hồi}
+    \label{fig:response_details}
+\end{figure}
+
+\subsubsection{Chỉnh sửa phản hồi (Update)}
+
+\begin{enumerate}
+    \item Nhấn biểu tượng \textbf{Sửa} (màu xanh dương) tại danh sách phản hồi.
+    \item Tại giao diện \textbf{Edit Response}, bạn có thể chuyển đổi giữa \textit{Normal Mode} và \textit{Expert Mode} để cập nhật lại nội dung.
+    \item Nhấn \textbf{Update Response} để áp dụng các thay đổi.
+\end{enumerate}
+
+\subsubsection{Xóa phản hồi (Delete)}
+
+\begin{enumerate}
+    \item Nhấn biểu tượng \textbf{Xóa} (thùng rác màu đỏ) tại dòng tương ứng.
+    \item \textbf{Lưu ý:} Trước khi xóa, hãy đảm bảo phản hồi này không còn được liên kết trong bất kỳ \textit{Rule} hay \textit{Story} nào để tránh lỗi hệ thống khi chatbot vận hành.
+\end{enumerate}
+
+\subsection{Quản lý Quy tắc (Rule)}
+
+Quy tắc (Rule) trong Rasa được sử dụng để định nghĩa các đoạn hội thoại ngắn, mang tính cố định (ví dụ: luôn chào lại khi người dùng chào). Đây là thành phần quan trọng giúp chatbot phản hồi nhất quán trong các tình huống cụ thể.
+
+\subsubsection{Thêm mới Quy tắc (Create)}
+
+Để thiết lập quy tắc mới, bạn có thể làm các bước sau:
+
+\begin{enumerate}
+    \item Nhấn nút \textbf{+ Create Rule} tại màn hình quản lý.
+    \item Thiết lập thông tin cơ bản:
+    \begin{itemize}
+        \item \textbf{Rule Name:} Nhập tên quy tắc (ví dụ: \texttt{rule\_chao\_hoi}).
+        \item \textbf{Description:} Mô tả ngắn gọn mục đích của quy tắc.
+    \end{itemize}
+    \item \textbf{Thiết lập các bước (Steps):}
+    \begin{itemize}
+        \item Nhấn \textbf{+ Add Intent} để chọn ý định của người dùng bắt đầu quy tắc.
+        \item Nhấn \textbf{+ Add Action} để chọn phản hồi (\textit{utter}) hoặc hành động xử lý tương ứng.
+    \end{itemize}
+    \item \textbf{Expert Mode (Tùy chọn):} Gạt thanh điều hướng nếu muốn viết trực tiếp cấu trúc YAML thay vì sử dụng giao diện kéo thả.
+    \item Kiểm tra phần \textbf{Preview} để xem trước cấu trúc mã và nhấn \textbf{Create Rule}.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{System_Documentation/04_Huong_Dan_Manager/img/chuyen_gia/rule/create_rule.png}
+    \caption{Giao diện khởi tạo quy tắc mới}
+    \label{fig:create_rule}
+\end{figure}
+
+\subsubsection{Xem danh sách và Chi tiết Quy tắc (Read)}
+
+\begin{itemize}
+    \item \textbf{Xem danh sách:} Màn hình hiển thị bảng gồm: \textit{Name, Description, Intents, Actions, Responses} và thời gian tạo. Bạn có thể tìm kiếm nhanh tại ô \textbf{Search rules}.
+    \item \textbf{Xem chi tiết:} Nhấn biểu tượng \textbf{Xem} (con mắt xanh lá) để mở hộp thoại \textbf{Rule Details}. Tại đây, hệ thống liệt kê cụ thể các Intent/Action đang tham gia vào quy tắc và định nghĩa mã \textbf{YAML Definition} đầy đủ.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{System_Documentation/04_Huong_Dan_Manager/img/chuyen_gia/rule/rule_detail.png}
+    \caption{Hộp thoại hiển thị chi tiết cấu trúc của một quy tắc}
+    \label{fig:rule_details}
+\end{figure}
+
+\subsubsection{Chỉnh sửa Quy tắc (Edit)}
+
+\begin{enumerate}
+    \item Nhấn biểu tượng \textbf{Sửa} (màu xanh dương) tại dòng quy tắc cần thay đổi.
+    \item Tại giao diện \textbf{Edit Rule}, bạn có thể:
+    \begin{itemize}
+        \item Thêm hoặc xóa các bước (\textit{Steps}) bằng dấu \textbf{x}.
+        \item Thay đổi thứ tự thực hiện của các bước bằng cách kéo thả biểu tượng 6 dấu chấm ở đầu mỗi bước.
+    \end{itemize}
+    \item Nhấn \textbf{Update Rule} để lưu lại các thay đổi.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{System_Documentation/04_Huong_Dan_Manager/img/chuyen_gia/rule/edit_rule.png}
+    \caption{Giao diện chỉnh sửa và sắp xếp thứ tự các bước trong quy tắc}
+    \label{fig:edit_rule}
+\end{figure}
+
+\subsubsection{Xóa Quy tắc (Delete)}
+
+\begin{enumerate}
+    \item Nhấn biểu tượng \textbf{Xóa} (thùng rác màu cam) tại cột \textbf{Operations}.
+    \item Xác nhận tại hộp thoại hiện lên để chuyển quy tắc vào thùng rác.
+    \item \textbf{Lưu ý:} Việc xóa quy tắc có thể ảnh hưởng đến luồng phản hồi tự động của chatbot, hãy đảm bảo đã có quy tắc hoặc câu chuyện (Story) thay thế phù hợp.
+\end{enumerate}
+
+\subsection{Quản lý Kịch bản (Story)}
+
+Kịch bản (Story) là những chuỗi hội thoại mẫu giữa người dùng và chatbot, đại diện cho luồng xử lý thực tế của hệ thống. Khác với Rule (quy tắc đơn lẻ), Story giúp chatbot học cách xử lý các ngữ cảnh hội thoại dài và phức tạp hơn.
+
+\subsubsection{Thêm mới Kịch bản (Create)}
+
+Để xây dựng một kịch bản mới, bạn hãy làm theo các bước sau:
+
+\begin{enumerate}
+    \item Ở màn hình quản lý Story, nhấn nút \textbf{+ Tạo Luật} (hoặc \textit{Create Story}) ở góc trên bên phải.
+    \item Thiết lập các thông tin định danh:
+    \begin{itemize}
+        \item \textbf{Story Name:} Nhập tên kịch bản (ví dụ: \texttt{story\_dang\_ky\_tu\_van}).
+        \item \textbf{Description:} Mô tả ngắn gọn về luồng hội thoại mà kịch bản này bao phủ.
+    \end{itemize}
+    \item \textbf{Xây dựng các bước kịch bản (Story Steps):}
+    \begin{itemize}
+        \item Nhấn \textbf{+ Intent} để thêm ý định của người dùng.
+        \item Nhấn \textbf{+ Action/Response} để thêm phản hồi (\textit{utter}) hoặc hành động xử lý tương ứng của chatbot.
+        \item Các bước sẽ được sắp xếp theo thứ tự từ trên xuống dưới để mô phỏng một cuộc hội thoại thực tế.
+    \end{itemize}
+    \item \textbf{Chế độ chuyên gia (Expert Mode):} Bạn có thể gạt thanh \textit{Expert Mode (YAML)} để thực hiện viết kịch bản trực tiếp bằng định dạng YAML nếu muốn tùy biến sâu hơn.
+    \item Nhấn \textbf{Create Story} để lưu kịch bản vào bộ dữ liệu huấn luyện.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{System_Documentation/04_Huong_Dan_Manager/img/chuyen_gia/story/create_story.png}
+    \caption{Giao diện thiết kế các bước trong một kịch bản hội thoại}
+    \label{fig:create_story}
+\end{figure}
+
+\subsubsection{Xem danh sách kịch bản (Read)}
+
+Giao diện danh sách cung cấp cái nhìn tổng quan về tất cả các kịch bản đã được định nghĩa trong hệ thống:
+\begin{itemize}
+    \item \textbf{Bộ lọc và Tìm kiếm:} Sử dụng thanh \textbf{Tìm kiếm story...} hoặc bộ lọc \textbf{Filters} để tra cứu nhanh dựa trên tên hoặc nội dung kịch bản.
+    \item \textbf{Thông tin hiển thị:} Bảng danh sách bao gồm các trường: \textit{Name, Description, Intents} (số lượng ý định), \textit{Actions} (số lượng hành động), \textit{Responses} (số lượng phản hồi), \textit{Tạo lúc} và \textit{Thao tác}.
+    \item \textbf{Thao tác nhanh:} Bạn có thể Xem chi tiết, Sửa hoặc Xóa kịch bản ngay tại cột Thao tác cuối dòng.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{System_Documentation/04_Huong_Dan_Manager/img/chuyen_gia/story/story_list.png}
+    \caption{Giao diện quản lý danh sách kịch bản hội thoại}
+    \label{fig:story_list}
+\end{figure}
+
+\subsection{Quản lý hệ thống Chatbot}
+
+Phần này hướng dẫn người quản trị các thao tác khởi tạo, cấu hình kỹ thuật và vận hành các instance Chatbot trong hệ thống.
+
+\subsubsection{Khởi tạo Chatbot mới (Create)}
+
+Để thêm một chatbot mới vào hệ thống quản lý, thực hiện các bước sau:
+\begin{enumerate}
+    \item Nhấn nút \textbf{+ Create ChatBot} tại màn hình danh sách.
+    \item Trong hộp thoại \textbf{Create ChatBot}, nhập các thông tin:
+    \begin{itemize}
+        \item \textbf{Basic Information:} Nhập \textit{Bot ID} (định danh duy nhất, ví dụ: \texttt{tuyensinh\_kma}) và \textit{ChatBot Name}.
+        \item \textbf{Network Configuration:} Cấu hình địa chỉ \textit{IP Address}, \textit{Rasa Port} (mặc định 5005), \textit{Flask Port} (mặc định 5000) và \textit{RAG Port} (tùy chọn).
+    \end{itemize}
+    \item Nhấn \textbf{Create ChatBot} để hoàn tất.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{System_Documentation/04_Huong_Dan_Manager/img/chuyen_gia/chatbot/create_chatbot.png}
+    \caption{Giao diện khởi tạo Chatbot mới}
+    \label{fig:create_chatbot}
+\end{figure}
+
+\subsubsection{Danh sách và Chi tiết Chatbot (List \& Detail)}
+
+\begin{itemize}
+    \item \textbf{Xem danh sách:} Màn hình hiển thị bảng quản lý tập trung các thông số kỹ thuật (IP, Ports) và trạng thái khởi tạo của từng chatbot.
+    \item \textbf{Xem chi tiết:} Nhấn biểu tượng \textbf{Xem} (con mắt xanh lá). Hộp thoại \textbf{ChatBot Details} sẽ hiển thị đầy đủ thông số cấu hình mạng và thời gian cập nhật hệ thống của chatbot đó.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{System_Documentation/04_Huong_Dan_Manager/img/chuyen_gia/chatbot/chatbot_details.png}
+    \caption{Hộp thoại thông tin chi tiết cấu hình Chatbot}
+    \label{fig:chatbot_details}
+\end{figure}
+
+\subsubsection{Chỉnh sửa cấu hình (Edit)}
+
+\begin{enumerate}
+    \item Nhấn biểu tượng \textbf{Sửa} (màu xanh dương) tại dòng chatbot tương ứng.
+    \item Tại giao diện \textbf{Edit ChatBot}, bạn có thể cập nhật lại các thông số \textit{Network Configuration} khi có thay đổi về hạ tầng server.
+    \item Nhấn \textbf{Save Changes} để áp dụng cấu hình mới.
+\end{enumerate}
+
+\subsubsection{Vận hành Chatbot (Operations)}
+
+Đây là khu vực quan trọng để kiểm soát trạng thái hoạt động và triển khai dữ liệu. Nhấn biểu tượng \textbf{Cài đặt} (bánh răng tím) để mở \textbf{ChatBot Operations}:
+
+\begin{itemize}
+    \item \textbf{Models Tab:} Quản lý các phiên bản mô hình.
+    \begin{itemize}
+        \item \textbf{Send Model:} Chia sẻ mô hình đã huấn luyện từ MongoDB sang một server Rasa khác.
+        \item \textbf{Run Model:} Kích hoạt một phiên bản mô hình cụ thể để chatbot bắt đầu phục vụ người dùng.
+    \end{itemize}
+    \item \textbf{Actions Tab:} Quản lý server xử lý tác vụ (\textit{Action Server}).
+    \begin{itemize}
+        \item \textbf{Run Actions Server:} Khởi động server xử lý Python logic.
+        \item \textbf{Push Actions to Rasa:} Đồng bộ hóa và ghi đè file \texttt{actions.py} từ cơ sở dữ liệu sang server Rasa để cập nhật logic mới nhất.
+    \end{itemize}
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{System_Documentation/04_Huong_Dan_Manager/img/chuyen_gia/chatbot/chatbot_op_models.png}
+        \caption{Quản lý Model}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{System_Documentation/04_Huong_Dan_Manager/img/chuyen_gia/chatbot/chatbot_op_actions.png}
+        \caption{Quản lý Action Server}
+    \end{subfigure}
+    \caption{Các thao tác vận hành chuyên sâu cho Chatbot}
+    \label{fig:chatbot_ops}
+\end{figure}
+
+\subsubsection{Xóa Chatbot (Delete)}
+
+\begin{enumerate}
+    \item Nhấn biểu tượng \textbf{Xóa} (thùng rác cam) để loại bỏ chatbot khỏi danh sách quản lý.
+    \item \textbf{Cảnh báo:} Thao tác này sẽ ngắt kết nối quản lý từ giao diện tới instance Rasa tương ứng nhưng không xóa dữ liệu vật lý trên server nếu chưa được cấu hình dọn dẹp tự động.
+\end{enumerate}
+
+\subsection{Quản lý Câu hỏi hệ thống (UQuestion)}
+
+Hệ thống cho phép quản trị viên theo dõi và xử lý các câu hỏi từ người dùng hoặc các thực thể câu hỏi chưa được phân loại để tối ưu hóa bộ dữ liệu huấn luyện.
+
+\subsubsection{Xem danh sách và Chi tiết câu hỏi (Read)}
+
+Giao diện danh sách cung cấp cái nhìn tổng quan về các nội dung câu hỏi hiện có trong hệ thống:
+\begin{itemize}
+    \item \textbf{Thông tin hiển thị:} Bảng danh sách bao gồm cột \textit{Câu hỏi} (nội dung chi tiết), \textit{Created At} (thời gian khởi tạo) và cột \textit{Actions} để thực hiện các thao tác quản trị.
+    \item \textbf{Xem chi tiết:} Nhấn biểu tượng \textbf{Xem} (con mắt xanh lá) tại dòng tương ứng để xem toàn bộ nội dung văn bản của câu hỏi, đặc biệt là đối với các câu hỏi dài bị ẩn bớt.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{System_Documentation/04_Huong_Dan_Manager/img/chuyen_gia/Uquestion/list_uquestion.png}
+    \caption{Giao diện quản lý danh sách các câu hỏi hệ thống}
+    \label{fig:question_list}
+\end{figure}
+
+\subsubsection{Chuyển đổi câu hỏi thành Intent (Convert)}
+
+Đây là tính năng quan trọng giúp làm giàu dữ liệu huấn luyện từ các câu hỏi thực tế của người dùng:
+\begin{enumerate}
+    \item Nhấn biểu tượng \textbf{Thêm} (dấu cộng xanh dương) tại cột Thao tác.
+    \item Hệ thống sẽ điều hướng người dùng tới giao diện tạo Intent mới, đồng thời tự động điền nội dung câu hỏi này vào mục \textit{Ví dụ} (Examples).
+    \item Người quản trị thực hiện gán tên Intent và lưu lại để đưa vào bộ dữ liệu huấn luyện.
+\end{enumerate}
+
+\subsubsection{Xóa câu hỏi (Delete)}
+
+Đối với các câu hỏi rác, nội dung không phù hợp hoặc đã xử lý xong:
+\begin{enumerate}
+    \item Nhấn biểu tượng \textbf{Xóa} (thùng rác đỏ) tại dòng câu hỏi cần loại bỏ.
+    \item Xác nhận tại hộp thoại hiện lên để xóa vĩnh viễn câu hỏi khỏi danh sách quản lý.
+\end{enumerate}
+
+\subsection{Quản lý Tài liệu bối cảnh (Context Documents)}
+
+Hệ thống hỗ trợ giao diện quản lý tài liệu bối cảnh chuyên sâu, cho phép Admin tải lên và theo dõi quá trình xử lý dữ liệu (Pipeline) để phục vụ cho công nghệ truy xuất thông tin (RAG).
+
+\subsubsection{Tải lên tài liệu mới (Upload)}
+
+Để bổ sung dữ liệu tri thức mới cho Chatbot, bạn có thể làm các bước sau:
+\begin{enumerate}
+    \item Ở màn hình quản lý, nhấn nút \textbf{Upload Documents} (màu đen) ở góc trên bên phải.
+    \item Lựa chọn các tệp tin từ máy tính (hỗ trợ các định dạng văn bản phổ biến).
+    \item Sau khi tải lên, tài liệu sẽ tự động được đưa vào luồng \textit{Pipeline} để thực hiện các bước: Tiền xử lý, chia nhỏ văn bản (\textit{Chunking}) và nhúng vector vào cơ sở dữ liệu tri thức.
+\end{enumerate}
+
+\subsubsection{Danh sách tài liệu và trạng thái xử lý (List)}
+
+Giao diện danh sách cung cấp cái nhìn chi tiết về kho dữ liệu và tiến độ xử lý của hệ thống:
+
+\begin{itemize}
+    \item \textbf{Bộ lọc trạng thái:} Cho phép lọc nhanh tài liệu theo các trạng thái: \textit{All} (Tất cả), \textit{Processed} (Đã xử lý xong), \textit{Processing} (Đang xử lý), \textit{Pending} (Đang chờ) hoặc \textit{Failed} (Lỗi).
+    \item \textbf{Bảng thông tin chi tiết:}
+    \begin{itemize}
+        \item \textbf{Document Name:} Tên tệp tin đã tải lên hệ thống.
+        \item \textbf{Status:} Trạng thái hiện tại của tài liệu (ví dụ: \textit{Processed} màu xanh lá là đã sẵn sàng sử dụng).
+        \item \textbf{Summary:} Thông tin tóm lược hoặc danh mục của tài liệu.
+        \item \textbf{Chunks:} Số lượng đoạn văn bản được chia nhỏ sau khi xử lý (phục vụ cho việc truy xuất chính xác).
+        \item \textbf{Updated:} Thời gian cập nhật tài liệu lần cuối.
+    \end{itemize}
+    \item \textbf{Công cụ hỗ trợ:} Các nút \textit{Scan New Docs}, \textit{Retry Pipeline} (thử lại nếu lỗi) và \textit{Refresh} giúp cập nhật trạng thái mới nhất của kho tài liệu.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{System_Documentation/05_Huong_Dan_Admin/img/Documents_Forms/list.png}
+    \caption{Giao diện quản lý danh sách và trạng thái xử lý tài liệu bối cảnh}
+    \label{fig:admin_context_list}
+\end{figure}
+
+\subsubsection{Xóa tài liệu (Delete)}
+
+Admin có thể thực hiện xóa tài liệu khi thông tin đã cũ hoặc không còn chính xác:
+\begin{enumerate}
+    \item \textbf{Xóa đơn lẻ:} Nhấn biểu tượng \textbf{Xóa} (thùng rác đỏ) ở cột \textit{Actions} cuối mỗi dòng tài liệu.
+    \item \textbf{Xóa hàng loạt:} Tích chọn các ô đầu dòng tài liệu, sau đó nhấn nút \textbf{Select All On Page} hoặc \textbf{Save Selection} để thực hiện thao tác xóa nhiều mục cùng lúc.
+    \item \textbf{Xóa tất cả:} Sử dụng nút \textbf{Clear All} trên thanh công cụ để làm sạch kho dữ liệu (cần cẩn trọng khi sử dụng thao tác này).
+\end{enumerate}

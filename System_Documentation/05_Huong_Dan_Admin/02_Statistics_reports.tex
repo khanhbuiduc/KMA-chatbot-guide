@@ -1,0 +1,75 @@
+\subsection{Báo cáo và Thống kê (Statistics Reports)}
+
+Để biết Chatbot đang hoạt động ra sao và người dùng có hứng thú tương tác hay không, Admin có thể theo dõi "sức khỏe" hệ thống qua bộ công cụ biểu đồ cực kỳ trực quan này.
+
+\subsubsection{Trung tâm Báo cáo}
+Bạn chỉ cần bấm vào mục \textbf{Statistics reports} trên thanh menu bên trái. Hệ thống sẽ mở ra 5 phân hệ báo cáo chính:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{System_Documentation/05_Huong_Dan_Admin/img/Statistics_reports/statistics.png}
+    \caption{Tổng quan các phân hệ Báo cáo thống kê}
+    \label{fig:stats_overview}
+\end{figure}
+
+\subsubsection{1. Báo cáo Người dùng (User Report)}
+Giúp bạn nắm bắt nhanh tình hình cộng đồng người dùng:
+\begin{itemize}
+    \item \textbf{Chỉ số chính:} Tổng số người đăng ký, số người đang online (Active), và số tài khoản bị khóa (Banned).
+    \item \textbf{Biểu đồ giới tính:} Cho biết tỷ lệ phân bổ giới tính của người dùng trên hệ thống.
+    \item \textbf{Xu hướng đăng ký mới:} Biểu đồ đường vẽ lại tốc độ tăng trưởng người dùng theo từng ngày.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{System_Documentation/05_Huong_Dan_Admin/img/Statistics_reports/user_report.png}
+    \caption{Báo cáo tình hình tăng trưởng người dùng}
+\end{figure}
+
+\subsubsection{2. Báo cáo Hội thoại (Conversation Report)}
+Xem người dùng có hay trò chuyện với Chatbot không:
+\begin{itemize}
+    \item \textbf{Chỉ số tương tác:} Tổng số cuộc hội thoại và trung bình mỗi cuộc trò chuyện dài bao nhiêu tin nhắn.
+    \item \textbf{Xu hướng tương tác:} Đồ thị so sánh giữa Số lượng cuộc trò chuyện (đường xanh dương) và Số lượng tin nhắn (đường xanh lá), giúp bạn thấy được những ngày "cao điểm".
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{System_Documentation/05_Huong_Dan_Admin/img/Statistics_reports/conversation_report.png}
+    \caption{Phân tích độ sôi nổi của các cuộc trò chuyện}
+\end{figure}
+
+\subsubsection{3. Báo cáo Dữ liệu Huấn luyện (NLP Report)}
+Đánh giá độ "thông minh" của Chatbot:
+\begin{itemize}
+    \item \textbf{Quy mô bộ não AI:} Thống kê xem hệ thống đang có bao nhiêu Ý định (Intents), Thực thể (Entities), Hành động (Actions) và Phản hồi (Responses).
+    \item \textbf{Phân bổ tỷ trọng:} Biểu đồ bánh hiển thị phần nào đang chiếm đa số trong khối dữ liệu huấn luyện, giúp bạn biết nên bổ sung kiến thức phần nào tiếp theo.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{System_Documentation/05_Huong_Dan_Admin/img/Statistics_reports/NLP_report.png}
+    \caption{Thống kê độ phong phú của dữ liệu ngôn ngữ tự nhiên}
+\end{figure}
+
+\subsubsection{4 \& 5. Báo cáo Hạ tầng và Kho Tài liệu}
+\begin{itemize}
+    \item \textbf{Hạ tầng (Chatbot Report):} Cho biết các máy chủ (Servers) đang chạy ổn định không, hiển thị rõ địa chỉ IP và các cổng dịch vụ (Ports) của mô hình.
+    \item \textbf{Kho tài liệu (Document Report):} Đo lường tổng dung lượng file bạn đã tải lên, tỷ lệ file công khai/nội bộ và xem định dạng file nào đang được dùng phổ biến nhất.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{System_Documentation/05_Huong_Dan_Admin/img/Statistics_reports/chatbot_report.png}
+        \caption{Kiểm tra tình trạng máy chủ}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{System_Documentation/05_Huong_Dan_Admin/img/Statistics_reports/document_report.png}
+        \caption{Kiểm soát dung lượng tài liệu}
+    \end{subfigure}
+    \caption{Theo dõi hệ thống kỹ thuật và lưu trữ}
+\end{figure}

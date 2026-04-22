@@ -1,0 +1,28 @@
+\subsection{Cài đặt hệ thống lõi (System Settings)}
+
+Đây là nơi Admin thiết lập "Bộ não" chính thức cho ứng dụng. Tính năng này cho phép bạn chuyển đổi linh hoạt giữa các phiên bản Chatbot khác nhau để phục vụ cho người dùng (ví dụ: chuyển từ bản chính thức sang bản chạy thử nghiệm).
+
+\subsubsection{Cách chuyển đổi mô hình Chatbot}
+Giả sử bạn vừa huấn luyện xong một mô hình Chatbot mới cực kỳ thông minh và muốn đưa nó vào chạy thực tế thay cho bản cũ:
+
+\begin{enumerate}
+    \item Truy cập vào mục \textbf{Settings (Cài đặt)} trên thanh menu điều hướng bên trái.
+    \item Ở khu vực \textbf{System Chatbot}, bấm vào khung \textit{Select chatbot used for all chat conversations}.
+    \item Một danh sách thả xuống sẽ hiện ra tất cả các phiên bản Chatbot đang có sẵn trong máy chủ (Ví dụ: \texttt{Chatbot Tuyen Sinh}, \texttt{Chatbot Test}).
+    \item Chỉ cần nhấn chọn một phiên bản bạn muốn sử dụng. Hệ thống sẽ tự động cập nhật ngay tức thì!
+    \item Kể từ giây phút này, toàn bộ câu hỏi mới của người dùng sẽ được xử lý bởi bộ não Chatbot bạn vừa chọn.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{System_Documentation/05_Huong_Dan_Admin/img/setting/chatbot.png}
+    \caption{Lựa chọn phiên bản Chatbot áp dụng cho toàn hệ thống}
+    \label{fig:setting_chatbot}
+\end{figure}
+
+\subsubsection{Lưu ý cốt tử trước khi chuyển đổi}
+
+\begin{itemize}
+    \item \textbf{Chuyển là chạy ngay:} Thay đổi này ảnh hưởng tức thì đến \textit{tất cả} người dùng đang online. Do đó, hãy chắc chắn là phiên bản Chatbot mới của bạn đã được test kỹ lưỡng trước khi đưa lên.
+    \item \textbf{Kiểm tra tài liệu nền (RAG):} Trước khi chuyển, bạn nên ngó qua mục \textbf{Context Documents} xem các tài liệu quan trọng đã hiển thị trạng thái \textit{Processed} (Đã xử lý xong) chưa nhé, tránh việc Chatbot mới hoạt động nhưng bị thiếu kiến thức nền.
+\end{itemize}

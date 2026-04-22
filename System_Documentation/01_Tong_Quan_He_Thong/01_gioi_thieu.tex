@@ -1,0 +1,31 @@
+\subsection{Giới thiệu tổng quan hệ thống}
+
+\subsubsection{Mục đích của hệ thống}
+
+KMA Chatbot là giải pháp hỗ trợ đàm thoại thông minh, kết hợp giữa nền tảng Rasa NLP và công nghệ truy xuất dữ liệu RAG (Retrieval-Augmented Generation). Hệ thống được xây dựng nhằm giải quyết hai mục tiêu cốt lõi:
+\begin{itemize}
+    \item \textbf{Đối với người dùng cuối:} Cung cấp kênh hỗ trợ tự động 24/7, giúp tra cứu thông tin chính xác từ bộ tri thức nội bộ thông qua văn bản và giọng nói.
+    \item \textbf{Đối với đội ngũ quản trị:} Cung cấp bộ công cụ trực quan để quản lý toàn bộ vòng đời của chatbot, từ xây dựng kịch bản, huấn luyện mô hình đến giám sát vận hành mà không đòi hỏi kỹ năng lập trình chuyên sâu.
+\end{itemize}
+
+\subsubsection{Phạm vi của tài liệu}
+
+Tài liệu này hướng dẫn chi tiết các quy trình vận hành hệ thống KMA Chatbot, được phân tách cụ thể theo lộ trình sử dụng của từng nhóm người dùng:
+\begin{itemize}
+    \item \textbf{Người dùng (User/Guest):} Tập trung vào các thao tác tương tác, khai thác tính năng chat và quản lý dữ liệu cá nhân.
+    \item \textbf{Quản lý (Manager):} Hướng dẫn xây dựng bộ tri thức, cấu hình kịch bản (Intents, Stories), huấn luyện và triển khai mô hình.
+    \item \textbf{Quản trị viên (Admin):} Tập trung vào quản trị hạ tầng, phân quyền truy cập (RBAC) và theo dõi sức khỏe hệ thống.
+\end{itemize}
+
+\subsubsection{Các tính năng trọng tâm}
+
+Thay vì chỉ liệt kê công nghệ, hệ thống tập trung vào trải nghiệm người dùng thông qua các nhóm tính năng:
+
+\begin{itemize}
+    \item \textbf{Tương tác đa kênh linh hoạt:} Hỗ trợ nhận diện giọng nói (Voice-to-Text) và gợi ý câu hỏi thông minh, giúp tối ưu hóa tốc độ tìm kiếm thông tin.
+    \item \textbf{Cá nhân hóa hội thoại:} Cho phép lưu trữ, phân loại, tìm kiếm lại lịch sử chat và xuất dữ liệu (PDF, JSON, TXT) phục vụ mục đích lưu trữ hoặc báo cáo.
+    \item \textbf{Quản trị NLP trực quan:} Tích hợp trình biên soạn YAML chuyên dụng với hai chế độ (Cơ bản và Expert Mode), cho phép quản lý các thành phần hội thoại như Intents, Entities và Responses một cách chính xác.
+    \item \textbf{Công cụ RAG mạnh mẽ:} Tự động hóa quy trình xử lý tài liệu (Pipeline), từ khâu tải lên, chia nhỏ dữ liệu (Chunking) đến nhúng vector (Embedding), giúp chatbot trả lời dựa trên dữ liệu thực tế của tổ chức.
+    \item \textbf{Tích hợp Python Action Server:} Cho phép lập trình trực tiếp các logic phức tạp trên giao diện web, hỗ trợ đồng bộ (Push Actions) và khởi động lại server chỉ với một click.
+    \item \textbf{Kiểm soát truy cập (RBAC):} Cơ chế phân quyền nghiêm ngặt đến từng endpoint và tính năng, đảm bảo an toàn dữ liệu tuyệt đối giữa các cấp độ người dùng.
+\end{itemize}

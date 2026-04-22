@@ -1,0 +1,39 @@
+\subsection{Quản trị Người dùng (User Management)}
+
+Đây là nơi Admin nắm toàn quyền kiểm soát mọi tài khoản đang có mặt trên hệ thống. Bạn có thể thay đổi chức vụ, khóa tài khoản hoặc hỗ trợ người dùng cập nhật thông tin cá nhân.
+
+\subsubsection{Kiểm soát danh sách thành viên}
+Danh sách này hiển thị tất cả "dân cư" của hệ thống:
+\begin{itemize}
+    \item \textbf{Tìm kiếm nhanh:} Gõ tên hoặc địa chỉ Email vào thanh tìm kiếm để lọc ra ngay người bạn cần.
+    \item Bảng cung cấp cái nhìn bao quát về Họ Tên, Email, Vai trò (Admin/Manager/User) và Trạng thái tài khoản (Đang hoạt động, Chờ kích hoạt, hay Đã bị khóa).
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{System_Documentation/05_Huong_Dan_Admin/img/User_Management/list_user.png}
+    \caption{Màn hình quản lý toàn bộ tài khoản người dùng}
+    \label{fig:list_user}
+\end{figure}
+
+\subsubsection{Thăng chức và Sửa thông tin}
+Khi cần hỗ trợ người dùng đổi thông tin hoặc nâng cấp quyền (Ví dụ: Thăng cấp một tài khoản từ User lên Manager):
+\begin{itemize}
+    \item Nhấn vào biểu tượng \textbf{cây bút màu xanh dương} ở cột hành động cuối dòng.
+    \item Tại đây, bạn có thể chỉnh sửa các thông tin cơ bản, đổi lại Vai trò (Role) cho tài khoản, hoặc chủ động điều chỉnh Trạng thái hoạt động của họ.
+    \item Chỉnh xong, nhớ bấm \textbf{Lưu thay đổi} để hệ thống ghi nhận nhé.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{System_Documentation/05_Huong_Dan_Admin/img/User_Management/user_details.png}
+    \caption{Giao diện cập nhật hồ sơ và phân quyền cho người dùng}
+    \label{fig:user_ops}
+\end{figure}
+
+\subsubsection{Khóa và Xóa tài khoản}
+Khi phát hiện tài khoản vi phạm quy định hoặc đã nghỉ việc:
+\begin{enumerate}
+    \item \textbf{Biện pháp nhẹ (Khóa tạm thời):} Trong màn hình Sửa thông tin, hãy đổi trạng thái tài khoản sang \textit{Banned}. Người này sẽ không đăng nhập được nữa, nhưng mọi dữ liệu lịch sử vẫn còn nguyên.
+    \item \textbf{Biện pháp mạnh (Xóa vĩnh viễn):} Bấm biểu tượng \textbf{thùng rác đỏ}. \textit{Cảnh báo: Hành động này sẽ quét sạch tài khoản và toàn bộ lịch sử trò chuyện của họ khỏi máy chủ một cách triệt để và không thể khôi phục!}
+\end{enumerate}

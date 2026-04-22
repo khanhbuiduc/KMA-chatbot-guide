@@ -1,0 +1,64 @@
+% --- Bạn nhớ thêm các gói này vào phần khai báo (Preamble) nếu chưa có ---
+% \usepackage{tabularx}
+% \usepackage{booktabs}
+% \usepackage{enumitem}
+% -----------------------------------------------------------------------
+
+\subsection{Xử lý sự cố thường gặp (Troubleshooting)}
+
+Dưới đây là một số sự cố phổ biến cùng với các bước khắc phục cụ thể:
+
+% Định nghĩa một môi trường danh sách gọn nhẹ dành riêng cho bảng
+\newlist{tablist}{itemize}{1}
+\setlist[tablist]{label=\tiny$\bullet$, leftmargin=*, nosep, before=\vspace{-0.6\baselineskip}, after=\vspace{-1\baselineskip}}
+
+\subsubsection{Đối với Khách và Người dùng (Guest/User)}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5} % Giúp các dòng thoáng hơn
+    \begin{tabularx}{\textwidth}{@{} >{\bfseries}l X @{}}
+        \toprule
+        \textbf{Tình huống} & \textbf{Hướng dẫn xử lý} \\
+        \midrule
+        Không thể ghi âm & \begin{tablist}
+            \item \textbf{Nguyên nhân:} Trình duyệt chưa được cấp quyền hoặc thiết bị thiếu Microphone.
+            \item \textbf{Khắc phục:} Nhấn vào biểu tượng \textbf{ổ khóa} trên thanh địa chỉ, chọn \textbf{Allow} (Cho phép) Microphone và tải lại trang.
+        \end{tablist} \\
+        \addlinespace
+        Chatbot không phản hồi & \begin{tablist}
+            \item \textbf{Nguyên nhân:} Mất kết nối mạng hoặc hệ thống đang bảo trì/huấn luyện.
+            \item \textbf{Khắc phục:} Kiểm tra Internet, nhấn \textbf{F5}. Nếu vẫn lỗi, vui lòng đợi ít phút hoặc báo Quản trị viên.
+        \end{tablist} \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Xử lý sự cố cho Khách và Người dùng}
+\end{table}
+
+\subsubsection{Đối với Quản lý (Manager)}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabularx}{\textwidth}{@{} >{\bfseries}p{3.5cm} X @{}}
+        \toprule
+        \textbf{Tình huống} & \textbf{Hướng dẫn xử lý} \\
+        \midrule
+        Huấn luyện thất bại & \begin{tablist}
+            \item \textbf{Nguyên nhân:} Xung đột logic trong Rules/Stories hoặc sai cú pháp YAML.
+            \item \textbf{Khắc phục:} Kiểm tra log hệ thống. Dùng \textit{Expert Mode} để rà soát cấu trúc YAML của các Entity/Intent mới.
+        \end{tablist} \\
+        \addlinespace
+        Pipeline RAG lỗi & \begin{tablist}
+            \item \textbf{Nguyên nhân:} File không đúng định dạng, bị đặt mật khẩu hoặc quá dung lượng.
+            \item \textbf{Khắc phục:} Nhấn \textbf{Retry Pipeline}. Nếu vẫn lỗi, hãy kiểm tra file gốc, xóa định dạng đặc biệt và tải lên lại.
+        \end{tablist} \\
+        \addlinespace
+        Action tùy chỉnh lỗi & \begin{tablist}
+            \item \textbf{Nguyên nhân:} Tên Action trong code Python không khớp với định nghĩa hệ thống.
+            \item \textbf{Khắc phục:} Kiểm tra hàm \texttt{name()} trong code. Nhấn \textbf{Push Actions to Rasa} và khởi động lại Action Server.
+        \end{tablist} \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Xử lý sự cố cho Quản lý}
+\end{table}

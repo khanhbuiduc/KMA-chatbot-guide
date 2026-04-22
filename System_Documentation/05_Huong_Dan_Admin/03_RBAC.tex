@@ -1,0 +1,92 @@
+\subsection{Quản trị Vai trò và Phân quyền (RBAC)}
+
+Hệ thống sử dụng cơ chế Phân quyền dựa trên vai trò (RBAC). Admin có quyền năng tối cao để tạo ra các nhóm quyền, sau đó cấp phát (hoặc thu hồi) tính năng truy cập cho từng nhóm một cách cực kỳ chi tiết.
+
+\subsubsection{Quản lý danh sách Vai trò (Roles)}
+Nhìn vào danh sách Vai trò, bạn sẽ thấy ngay hệ thống đang có những nhóm nào (ví dụ: ADMIN, MANAGER, USER):
+\begin{itemize}
+    \item Sử dụng thanh \textbf{Tìm kiếm} nếu danh sách quá dài.
+    \item Bảng thông tin sẽ hiển thị Tên vai trò, Mô tả ngắn và Số lượng quyền hạn mà nhóm đó đang nắm giữ.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{System_Documentation/05_Huong_Dan_Admin/img/RBAC/list_role.png}
+    \caption{Trang tổng hợp các Nhóm vai trò}
+    \label{fig:list_role}
+\end{figure}
+
+\subsubsection{Tạo Nhóm vai trò mới}
+Ví dụ bạn muốn tạo một nhóm riêng cho đội "Cộng tác viên":
+\begin{enumerate}
+    \item Nhấn nút \textbf{+ Create Role}.
+    \item Đặt \textbf{Tên vai trò} (VD: MODERATOR) và ghi chút \textbf{Mô tả} cho dễ nhớ.
+    \item Ở phần bên dưới, hãy bấm mở rộng các nhóm tính năng (như USER, ROLE) và \textbf{gạt thanh bật/tắt} để cấp quyền cụ thể cho vai trò này.
+    \item Xong xuôi, nhấn \textbf{Tạo vai trò}.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{System_Documentation/05_Huong_Dan_Admin/img/RBAC/create_role.png}
+    \caption{Gạt thanh bật/tắt để cấu hình tính năng cho nhóm}
+    \label{fig:create_role}
+\end{figure}
+
+\subsubsection{Xem, Sửa và Xóa Vai trò}
+\begin{itemize}
+    \item \textbf{Xem chi tiết (Nút màu xanh lá):} Hiển thị danh sách chính xác các đường dẫn API mà nhóm vai trò này được phép đụng tới.
+    \item \textbf{Chỉnh sửa (Nút màu xanh dương):} Thêm hoặc bớt tính năng của nhóm. Nhớ bấm \textbf{Save} để lưu lại.
+    \item \textbf{Xóa (Thùng rác đỏ):} Xóa hẳn một nhóm. \textit{Lưu ý quan trọng: Bạn chỉ có thể xóa khi không còn người dùng nào đang mang vai trò này, và các vai trò gốc của hệ thống thì không thể bị xóa.}
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{System_Documentation/05_Huong_Dan_Admin/img/RBAC/role_details.png}
+        \caption{Xem chi tiết các quyền API của nhóm}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{System_Documentation/05_Huong_Dan_Admin/img/RBAC/edit_role.png}
+        \caption{Cập nhật lại quyền cho nhóm}
+    \end{subfigure}
+    \caption{Công cụ theo dõi và sửa đổi Vai trò}
+    \label{fig:role_ops}
+\end{figure}
+
+\subsubsection{Quản lý Quyền hạn lõi (Permissions)}
+Đây là khu vực dành cho quản trị viên kỹ thuật để khai báo các điểm nối (Endpoints) mới của hệ thống:
+\begin{itemize}
+    \item Bảng danh sách liệt kê tất cả các API, kèm theo \textbf{Phương thức} (GET, POST...) và trạng thái công khai hay nội bộ (Public).
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{System_Documentation/05_Huong_Dan_Admin/img/RBAC/permission_list.png}
+    \caption{Danh sách toàn bộ các luồng truy cập API hệ thống}
+    \label{fig:list_permission}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Thêm Quyền mới:} Nhấn \textbf{+ Create Permission}. Khai báo loại phương thức, đường dẫn API và nhóm phân hệ chức năng tương ứng.
+    \item \textbf{Chỉnh sửa/Xóa:} Giống như vai trò, bạn có thể sửa hoặc xóa một quyền. \textit{Cảnh báo: Nếu bạn xóa một quyền, tất cả các nhóm đang sử dụng quyền đó sẽ ngay lập tức bị mất chức năng tương ứng!}
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{System_Documentation/05_Huong_Dan_Admin/img/RBAC/permission_create.png}
+        \caption{Khai báo một quyền truy cập API mới}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{System_Documentation/05_Huong_Dan_Admin/img/RBAC/permission_edit.png}
+        \caption{Chỉnh sửa lại thông tin luồng truy cập}
+    \end{subfigure}
+    \caption{Công cụ cấu hình phân quyền kỹ thuật cấp thấp}
+    \label{fig:permission_ops}
+\end{figure}

@@ -1,0 +1,101 @@
+\subsection{Đăng nhập và Đăng ký}
+
+\subsubsection{Truy cập hệ thống}
+Để bắt đầu, bạn hãy mở trình duyệt web (Chrome, Edge, Safari, v.v.) và truy cập vào địa chỉ: \texttt{http://103.170.123.35:8888}.
+
+\subsubsection{Đăng nhập tài khoản}
+Bạn có thể đăng nhập nhanh chóng bằng hai cách:
+\begin{itemize}
+    \item \textbf{Dùng tài khoản hệ thống:} Nhập Email/Tên đăng nhập và mật khẩu, sau đó nhấn \textbf{Đăng nhập}. Bạn có thể bấm vào biểu tượng \textbf{con mắt} để xem lại mật khẩu vừa nhập.
+    \item \textbf{Dùng tài khoản Google:} Nhấn nút \textbf{Đăng nhập bằng Google} để liên kết tài khoản cực kỳ nhanh gọn mà không cần nhớ mật khẩu.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{System_Documentation/02_Huong_dan_khach/img/01_dang_nhap/login.png}
+    \caption{Màn hình đăng nhập của KMA Chatbot}
+    \label{fig:login_screen}
+\end{figure}
+
+Sau khi đăng nhập thành công, bạn sẽ được đưa đến giao diện trò chuyện chính.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{System_Documentation/02_Huong_dan_khach/img/01_dang_nhap/chatbot_screen.png}
+    \caption{Giao diện chính sau khi đăng nhập}
+\end{figure}
+
+\subsubsection{Khôi phục mật khẩu}
+Nếu lỡ quên mật khẩu, bạn đừng lo, hãy làm theo các bước sau để đặt lại:
+
+\begin{enumerate}
+    \item Tại màn hình đăng nhập, nhấn vào dòng \textit{“Quên mật khẩu?”}.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.85\textwidth]{System_Documentation/02_Huong_dan_khach/img/01_dang_nhap/login.png}
+        \caption{Chọn "Quên mật khẩu?" tại màn hình đăng nhập}
+        \label{fig:login}
+    \end{figure}
+
+    \item Nhập địa chỉ Email của bạn và nhấn \textbf{“Gửi mã OTP”}.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.85\textwidth]{System_Documentation/02_Huong_dan_khach/img/01_dang_nhap/fogot_pw.png}
+        \caption{Yêu cầu gửi mã xác thực}
+    \end{figure}
+
+    \item Kiểm tra hộp thư Email để lấy mã số bảo mật OTP.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.95\textwidth]{System_Documentation/02_Huong_dan_khach/img/01_dang_nhap/fogot_pw_otp.png}
+        \caption{Email chứa mã OTP}
+    \end{figure}
+
+    \item Nhập chính xác mã OTP này vào màn hình trên web.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.75\textwidth]{System_Documentation/02_Huong_dan_khach/img/01_dang_nhap/verification.png}
+        \caption{Nhập mã xác thực}
+    \end{figure}
+
+    \item Tạo một mật khẩu mới, xác nhận lại và bạn đã có thể dùng mật khẩu này để đăng nhập!
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.75\textwidth]{System_Documentation/02_Huong_dan_khach/img/01_dang_nhap/fogot_pw_re_pw.png}
+        \caption{Thiết lập mật khẩu mới}
+    \end{figure}
+\end{enumerate}
+
+\subsubsection{Tạo tài khoản mới}
+Nếu chưa có tài khoản, bạn hãy đăng ký để lưu lại lịch sử trò chuyện nhé:
+
+\begin{enumerate}
+    \item Từ màn hình đăng nhập, chọn \textit{“Đăng ký”}.
+    \item Điền các thông tin: Họ Tên, Email, Ngày sinh, Giới tính và Mật khẩu. 
+    \begin{itemize}
+        \item \textit{Mẹo nhỏ:} Hãy chú ý thanh đo \textbf{Độ mạnh mật khẩu} để tạo mật khẩu an toàn.
+        \item Hoặc đơn giản hơn, hãy nhấn \textit{“Đăng ký bằng Google”}.
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.75\textwidth]{System_Documentation/02_Huong_dan_khach/img/01_dang_nhap/register.png}
+        \caption{Điền thông tin đăng ký}
+        \label{fig:register}
+    \end{figure}
+
+    \item Sau khi nhấn \textbf{“Đăng ký”}, hệ thống sẽ gửi một mã OTP về Email của bạn.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.85\textwidth]{System_Documentation/02_Huong_dan_khach/img/01_dang_nhap/register_otp.png}
+        \caption{Email thông báo mã đăng ký}
+    \end{figure}
+
+    \item Kiểm tra Email và nhập mã OTP (lưu ý mã chỉ có hiệu lực 5 phút).
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.7\textwidth]{System_Documentation/02_Huong_dan_khach/img/01_dang_nhap/verification.png}
+        \caption{Xác thực tài khoản mới}
+    \end{figure}
+
+    \item Nhấn \textbf{“Xác thực”}. Tài khoản của bạn đã được kích hoạt thành công!
+\end{enumerate}

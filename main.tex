@@ -1,0 +1,54 @@
+%% Overleaf			
+%% Software Manual and Technical Document Template	
+%% 									
+%% This provides an example of a software manual created in Overleaf.
+
+\documentclass{ol-softwaremanual}
+
+% Packages used in this example
+\usepackage{iftex}
+\ifXeTeX
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Times New Roman}
+\setmonofont{Consolas}
+\else
+\PackageError{main}{Please compile with XeLaTeX to use Times New Roman}{}
+\fi
+\usepackage[vietnamese]{babel}  % Vietnamese language support
+\usepackage{amssymb}  % for \checkmark symbol
+\usepackage{graphicx}  % for including images
+\usepackage{microtype} % for typographical enhancements
+\usepackage{float}     % for precise figure placement
+\usepackage{minted}    % for code listings
+\usepackage{amsmath}   % for equations and mathematics
+\setminted{style=friendly,fontsize=\small}
+\renewcommand{\listoflistingscaption}{List of Code Listings}
+\usepackage{hyperref}  % for hyperlinks
+\usepackage{subcaption} % for subfigures
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[a4paper,top=4.2cm,bottom=4.2cm,left=3.5cm,right=3.5cm]{geometry} % for setting page size and margins
+
+% Custom macros used in this example document
+\newcommand{\doclink}[2]{\href{#1}{#2}\footnote{\url{#1}}}
+\newcommand{\cs}[1]{\texttt{\textbackslash #1}}
+
+% Frontmatter data; appears on title page
+\title{Hướng Dẫn Sử Dụng \\ KMA Chatbot}
+\version{1.0}
+\author{Học Viện Kỹ Thuật Mật Mã (KMA)}
+\softwarelogo{\includegraphics[width=8cm]{source/img/logo_kma.png}}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+\newpage
+
+% Include the System Documentation for KMA Chatbot
+\input{system_document}
+
+\end{document}

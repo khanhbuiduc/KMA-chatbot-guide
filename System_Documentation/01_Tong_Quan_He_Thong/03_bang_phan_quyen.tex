@@ -1,0 +1,37 @@
+\subsection{Phân quyền hệ thống (Access Control)}
+
+KMA Chatbot được thiết kế với mô hình phân quyền chặt chẽ (RBAC), giúp đảm bảo an toàn dữ liệu và tối ưu hóa trải nghiệm cho từng nhóm đối tượng. Hệ thống chia người dùng thành 4 vai trò chính:
+
+\subsubsection{Các vai trò trong hệ thống}
+\begin{itemize}
+    \item \textbf{Khách (Guest):} Người dùng trải nghiệm nhanh. Bạn có thể trò chuyện với chatbot ngay lập tức nhưng không thể lưu lại lịch sử hay thay đổi cài đặt cá nhân.
+    \item \textbf{Người dùng (User):} Dành cho thành viên đã có tài khoản. Bạn có không gian riêng để lưu trữ và quản lý các cuộc trò chuyện, xuất dữ liệu ra file hoặc chia sẻ cho người khác.
+    \item \textbf{Quản lý (Manager):} Đội ngũ "dạy học" cho chatbot. Nhóm này có toàn quyền xây dựng kịch bản, cập nhật kho tài liệu (RAG), và trực tiếp huấn luyện để chatbot thông minh hơn mỗi ngày.
+    \item \textbf{Quản trị viên (Admin):} Người nắm quyền cao nhất. Admin quản lý toàn bộ hệ thống từ kỹ thuật, bảo mật, đến việc phân quyền và quản lý tài khoản của mọi người.
+\end{itemize}
+
+\subsubsection{Bảng tóm tắt quyền hạn}
+
+Để dễ hình dung, dưới đây là bảng phân bổ các tính năng chính theo từng vai trò:
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabularx}{\textwidth}{@{} >{\bfseries}l c c c c @{}}
+        \toprule
+        \textbf{Nhóm tính năng} & \textbf{Guest} & \textbf{User} & \textbf{Manager} & \textbf{Admin} \\
+        \midrule
+        Trò chuyện trực tiếp (Text/Voice) & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\
+        Lưu trữ và quản lý lịch sử hội thoại & & $\bullet$ & $\bullet$ & $\bullet$ \\
+        Xuất file và chia sẻ dữ liệu & & $\bullet$ & $\bullet$ & $\bullet$ \\
+        Dạy chatbot (Intents, Stories, Actions) & & & $\bullet$ & $\bullet$ \\
+        Cập nhật kho tri thức (RAG) & & & $\bullet$ & $\bullet$ \\
+        Quản trị hệ thống \& Người dùng & & & & $\bullet$ \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Phân bổ quyền hạn trong KMA Chatbot}
+\end{table}
+
+\begin{quote}
+    \small \textit{\textbf{Lưu ý:} Bảng này chỉ mang tính tham khảo mặc định. Quản trị viên (Admin) có thể linh hoạt thêm, bớt quyền hạn chi tiết cho bất kỳ vai trò nào thông qua giao diện thiết lập hệ thống.}
+\end{quote}

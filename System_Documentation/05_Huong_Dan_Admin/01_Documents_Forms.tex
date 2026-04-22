@@ -1,0 +1,34 @@
+\subsection{Quản lý Tài liệu RAG (Context Documents)}
+
+Đây là nơi Admin tải lên các tài liệu để cung cấp kiến thức nền tảng (bối cảnh) cho Chatbot. Hệ thống sẽ tự động đọc, chia nhỏ và học các tài liệu này để trả lời câu hỏi của người dùng thật chính xác.
+
+\subsubsection{Tải tài liệu mới lên (Upload)}
+Để "nạp" thêm kiến thức cho Chatbot:
+\begin{enumerate}
+    \item Nhấn nút \textbf{Upload Documents} (màu đen) ở góc trên bên phải.
+    \item Chọn các file tài liệu từ máy tính của bạn (hỗ trợ đầy đủ các file văn bản thông dụng).
+    \item Ngay sau khi tải lên, hệ thống sẽ tự động đưa tài liệu vào "nhà máy" xử lý (Pipeline) để quét văn bản, cắt nhỏ thành từng đoạn (Chunking) và nạp vào cơ sở dữ liệu AI.
+\end{enumerate}
+
+\subsubsection{Theo dõi quá trình xử lý}
+Trong bảng danh sách, bạn có thể dễ dàng kiểm soát được tiến độ AI "đọc" tài liệu:
+\begin{itemize}
+    \item \textbf{Lọc trạng thái:} Dùng bộ lọc để xem nhanh các file \textit{Đã xử lý xong (Processed)}, \textit{Đang xử lý (Processing)}, \textit{Đang chờ (Pending)} hoặc bị \textit{Lỗi (Failed)}.
+    \item \textbf{Thông tin chi tiết:} Bảng cung cấp đầy đủ Tên file, Tóm tắt nội dung, Thời gian tải lên và số đoạn văn bản đã được cắt ra (Chunks). Đặc biệt, hãy chú ý cột \textbf{Status} (Trạng thái) để biết file đã sẵn sàng hay chưa.
+    \item \textbf{Công cụ hỗ trợ:} Nếu có tài liệu bị lỗi, bạn có thể bấm \textit{Retry Pipeline} để hệ thống xử lý lại, hoặc dùng \textit{Refresh} để cập nhật tiến độ mới nhất.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{System_Documentation/05_Huong_Dan_Admin/img/Documents_Forms/list.png}
+    \caption{Giao diện theo dõi quá trình AI xử lý tài liệu}
+    \label{fig:admin_context_list}
+\end{figure}
+
+\subsubsection{Xóa tài liệu}
+Nếu tài liệu đã lỗi thời và bạn không muốn AI dùng nó để trả lời nữa:
+\begin{itemize}
+    \item \textbf{Xóa từng file:} Bấm biểu tượng \textbf{thùng rác đỏ} ở cuối dòng tương ứng.
+    \item \textbf{Xóa nhiều file:} Tích chọn các ô vuông ở đầu dòng, sau đó chọn \textbf{Save Selection} để xóa cùng lúc.
+    \item \textbf{Làm sạch toàn bộ:} Nút \textbf{Clear All} sẽ xóa sạch sành sanh mọi dữ liệu tri thức. \textit{Hãy cực kỳ cẩn thận khi sử dụng nút này nhé!}
+\end{itemize}

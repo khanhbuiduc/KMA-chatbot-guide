@@ -1,0 +1,19 @@
+# Compiled files
+*.aux
+*.bbl
+*.blg
+*.lof
+*.log
+*.lot
+*.fls
+*.out
+*.toc
+*.fdb_latexmk
+*.synctex.gz
+*.nav
+*.snm
+*.vrb
+main.pdf
+
+# Minted package cache
+_minted/

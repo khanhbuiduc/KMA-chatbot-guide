@@ -1,0 +1,122 @@
+\subsection{Thêm dữ liệu huấn luyện (Intents)}
+
+Để chatbot ngày càng thông minh hơn, bạn cần "dạy" cho nó hiểu các câu hỏi của người dùng. Hãy thực hiện theo các bước sau để thêm dữ liệu:
+
+\subsubsection{Thêm câu hỏi trực tiếp trên hệ thống}
+
+\begin{enumerate}
+    \item \textbf{Tạo nhóm câu hỏi (Intent):}
+    \begin{itemize}
+        \item \textbf{Tên nhóm:} Đặt một tên dễ nhớ (ví dụ: "Hỏi về học phí").
+        \item \textbf{Tên chuẩn hóa:} Hệ thống sẽ tự động tạo mã không dấu (ví dụ: \texttt{hoi\_ve\_hoc\_phi}) để phần mềm Rasa hiểu.
+    \end{itemize}
+
+    \item \textbf{Phân loại:} Gán \textbf{Nhãn (Label)} để sau này dễ dàng lọc và quản lý dữ liệu.
+
+    \item \textbf{Dạy Chatbot cách nhận biết (Mẫu câu hỏi):}
+    \begin{itemize}
+        \item Bạn hãy nhập các cách hỏi khác nhau cho cùng một vấn đề (ví dụ: "Học phí bao nhiêu?", "Trường thu học phí thế nào?"). Nên có khoảng 5-10 mẫu câu để AI học tốt nhất.
+        \item \textbf{Mẹo nhỏ (Tạo tự động):} Chỉ cần nhập 1 câu hỏi và 1 câu trả lời, sau đó bấm \textbf{Tạo câu hỏi tự động}. AI sẽ tự nghĩ ra các cách hỏi tương tự giúp bạn tiết kiệm thời gian! Bạn chỉ việc xóa những câu không ưng ý đi.
+    \end{itemize}
+
+    \item \textbf{Soạn câu trả lời:} Nhập chính xác nội dung bạn muốn chatbot trả lời khi gặp nhóm câu hỏi này.
+
+    \item \textbf{Lưu lại:} Kiểm tra kỹ một lượt rồi bấm \textbf{Lưu}. Dữ liệu đã sẵn sàng để huấn luyện!
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{System_Documentation/04_Huong_Dan_Manager/img/thuong/them_du_lieu/create.png}
+    \caption{Giao diện soạn thảo và thêm dữ liệu câu hỏi}
+    \label{fig:create_intent}
+\end{figure}
+
+\subsubsection{Nhập dữ liệu hàng loạt từ file (Bulk Import)}
+
+Nếu bạn có sẵn hàng trăm câu hỏi, thay vì nhập tay, hãy tải lên từ file Excel/YAML cho nhanh:
+
+\begin{enumerate}
+    \item \textbf{Chuẩn bị file:} Nhấn \textbf{Tải file mẫu} ở góc trên phải. Điền dữ liệu của bạn vào file mẫu này (Hệ thống nhận file Excel, CSV, TSV).
+    \item \textbf{Tải lên:} Chọn tab \textbf{Nhập từ file} và kéo thả file của bạn vào khu vực tải lên.
+    \item \textbf{Kiểm tra lại:} Hệ thống sẽ hiển thị bảng xem trước. Bạn cũng có thể dùng biểu tượng \textit{đũa thần} ở bước này để AI tự động tạo thêm các câu hỏi biến thể.
+    \item \textbf{Xử lý trùng lặp và Hoàn tất:} Nếu có dữ liệu cũ trùng với file mới, hãy chọn \textit{Ghi đè} hoặc \textit{Bỏ qua}. Cuối cùng, chọn các câu hỏi muốn thêm và bấm \textbf{Nhập dữ liệu đã chọn}.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{System_Documentation/04_Huong_Dan_Manager/img/thuong/them_du_lieu/create_from_file_result.png}
+        \caption{Giao diện tải file lên}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{System_Documentation/04_Huong_Dan_Manager/img/thuong/them_du_lieu/create_from_file_screen.png}
+        \caption{Bảng xem trước dữ liệu}
+    \end{subfigure}
+    \caption{Các bước nhập dữ liệu hàng loạt}
+    \label{fig:import_bulk}
+\end{figure}
+
+\subsection{Quản lý Quy tắc (Rules)}
+
+\subsubsection{Xem chi tiết quy tắc}
+Để xem lại một quy tắc bạn đã tạo:
+\begin{enumerate}
+    \item Tìm kiếm quy tắc đó trong danh sách.
+    \item Nhấn vào biểu tượng \textbf{con mắt} màu xanh lá ở cột ngoài cùng bên phải.
+    \item Bạn sẽ thấy toàn bộ thông tin: Câu hỏi chính, các câu hỏi biến thể và nội dung câu trả lời.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{System_Documentation/04_Huong_Dan_Manager/img/thuong/xem_chi_tiet/rule_detail.png}
+    \caption{Chi tiết thông tin của một quy tắc}
+    \label{fig:view_rule}
+\end{figure}
+
+\subsubsection{Chỉnh sửa và Xóa quy tắc}
+\begin{itemize}
+    \item \textbf{Sửa (Biểu tượng cây bút):} Giúp bạn bổ sung thêm câu hỏi mới để AI thông minh hơn, hoặc cập nhật lại câu trả lời nếu thông tin đã cũ. Đừng quên bấm \textbf{Lưu}.
+    \item \textbf{Xóa (Biểu tượng thùng rác):} Nếu quy tắc bị sai hoặc không cần nữa, hãy bấm Xóa. Hệ thống sẽ tạm đưa nó vào thùng rác (bạn vẫn có thể khôi phục lại nếu lỡ tay bấm nhầm).
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{System_Documentation/04_Huong_Dan_Manager/img/thuong/xem_chi_tiet/rule_remove.png}
+    \caption{Hệ thống sẽ hỏi lại để tránh xóa nhầm}
+    \label{fig:delete_rule}
+\end{figure}
+
+\subsection{Quản lý Câu hỏi gợi ý (Suggestions)}
+
+Khi người dùng vào chat, bạn có thể gợi ý sẵn những câu hỏi hot nhất để họ bấm vào luôn mà không cần gõ phím.
+
+\subsubsection{Tạo gợi ý mới}
+\begin{enumerate}
+    \item Nhấn nút \textbf{+ Tạo} ở góc trên bên phải.
+    \item Nhập nội dung câu hỏi (ví dụ: "Học phí năm nay thế nào?").
+    \item Chọn loại lý do gợi ý (Câu hỏi thường gặp - FAQ, Đang thịnh hành - Trending, v.v.) và nhấn \textbf{Lưu}.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{System_Documentation/04_Huong_Dan_Manager/img/thuong/cau_hoi_goi_y/create.png}
+    \caption{Soạn câu hỏi gợi ý cho người dùng}
+    \label{fig:create_suggest}
+\end{figure}
+
+\subsubsection{Theo dõi và Quản lý}
+\begin{itemize}
+    \item \textbf{Xem thống kê:} Bấm vào biểu tượng \textbf{con mắt} màu xanh dương, bạn sẽ xem được câu hỏi này đã được người dùng bấm vào bao nhiêu lần (Số lượng tương tác).
+    \item \textbf{Sửa (Biểu tượng cây bút):} Đổi lại nội dung hoặc thay đổi danh mục gợi ý.
+    \item \textbf{Xóa (Biểu tượng thùng rác):} Khi chương trình/sự kiện kết thúc, bạn có thể xóa gợi ý này đi. \textbf{Lưu ý:} Đây là thao tác xóa vĩnh viễn và không thể khôi phục lại.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{System_Documentation/04_Huong_Dan_Manager/img/thuong/cau_hoi_goi_y/delete.png}
+    \caption{Cảnh báo khi xóa vĩnh viễn câu hỏi gợi ý}
+    \label{fig:delete_suggest_permanent}
+\end{figure}
